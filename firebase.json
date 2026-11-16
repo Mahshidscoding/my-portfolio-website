@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "mahshid-portfolio-2026",
     "public": "public",
     "cleanUrls": true,
     "ignore": [

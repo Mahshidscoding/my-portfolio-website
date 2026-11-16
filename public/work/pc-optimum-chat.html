@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Optimum Chat — Mahshid Mahmoudian</title>
+    <meta name="description" content="Designing a chat that gets you from a spill on the counter to checkout.">
+
+    <link rel="icon" href="/images/favicon.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/pages/case-study.css">
+</head>
+
+<body class="cs-page">
+
+<!--
+  Case study template (Figma: Jitter › Section 1 › "Case studies", node 812:39190).
+  To make another case study, copy this file and change:
+    - the header (title, tags, summary)
+    - the cover image
+    - the stats in .cs-stats
+    - the body (.cs-body): paragraphs and .cs-media figures
+    - the optional "Also read" card
+    - the next-article preview at the bottom (data-next-href = the next page's URL)
+  Every <video> inside .cs-media gets a play/pause button from js/case-study.js.
+-->
+
+<main class="cs-article">
+
+    <header class="cs-header">
+        <div class="cs-header__title">
+            <h1 class="cs-title">PC Optimum Chat</h1>
+            <p class="cs-tags">
+                <a class="cs-link" href="#">Product Design</a>, <a class="cs-link" href="#">AI</a>, <a class="cs-link" href="#">Mobile</a>
+            </p>
+        </div>
+        <p class="cs-summary">Designing a chat that gets you from a spill on the counter to checkout.</p>
+    </header>
+
+    <figure class="cs-cover">
+        <img src="/images/pc-optimum-chat/cover.jpg" alt="PC Optimum Chat" width="2760" height="1541">
+    </figure>
+
+    <div class="cs-content">
+
+        <aside class="cs-stats" aria-label="Project details">
+            <dl class="cs-stats__grid">
+                <div class="cs-stat">
+                    <dt>When</dt>
+                    <dd>2025 - 2026</dd>
+                </div>
+                <div class="cs-stat">
+                    <dt>For</dt>
+                    <dd>Loblaws</dd>
+                </div>
+                <div class="cs-stat">
+                    <dt>Agency</dt>
+                    <dd>Konrad</dd>
+                </div>
+                <div class="cs-stat">
+                    <dt>Discipline</dt>
+                    <dd><a class="cs-link" href="#">Product Design</a></dd>
+                </div>
+            </dl>
+        </aside>
+
+        <div class="cs-body">
+            <div class="cs-text">
+                <p>We rebuilt the PC Optimum app with Loblaws: modernizing it, consolidating the apps, and making it agentic, so it can act for you instead of just showing you things. My design focus was the chat experience.</p>
+                <p>The new app already knows your store, your delivery details and what you usually buy. The chat puts all of that to work: ask in plain words, and it shops for you.</p>
+            </div>
+
+            <figure class="cs-media">
+                <div class="cs-media__frame">
+                    <video src="/images/pc-optimum-chat/1.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                </div>
+                <figcaption>From spill to checkout, without leaving the chat.</figcaption>
+            </figure>
+
+            <p>Address, delivery and payment are already filled in, and you review them before anything is placed. The chat does the work but you’re still the one who makes the call.</p>
+
+            <figure class="cs-media">
+                <div class="cs-media__frame">
+                    <video src="/images/pc-optimum-chat/2.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                </div>
+                <figcaption>Same cards, same cart, same checkout.</figcaption>
+            </figure>
+
+            <p>Letting an AI fill your cart could be a trust problem first. Chat uses the same components as the rest of the app, so nothing feels new.</p>
+
+            <figure class="cs-media">
+                <div class="cs-media__frame">
+                    <video src="/images/pc-optimum-chat/3.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                </div>
+                <figcaption>63% of chats are people figuring out what to buy.</figcaption>
+            </figure>
+
+            <p>People don't arrive knowing what they want, so the chat's real job is getting from "maybe" to the cart. The prompts lead with what testers asked for most, like offers, what’s new and meal ideas, then adapt to each person’s habits.</p>
+            <p>Before launch, we tested it two ways: colleagues across Loblaws stress-tested it and tried to break it, and a small group from outside the project worked through set tasks, then talked it over in a focus group.</p>
+            <p>Since launch, people have had 15,963 conversations with the chat [as of month year]. In an earlier sample, 98.6% of conversations raised no complaints about the new app.</p>
+        </div>
+    </div>
+
+    <!-- Optional: only for articles that have a second part. This one doesn't
+         yet — shown here as an example of the component. Delete the whole
+         <a class="cs-also"> block to remove it. -->
+    <div class="cs-after">
+        <a class="cs-also" href="#">
+            <span class="cs-also__label">Also</span>
+            <span class="cs-also__title"><span class="cs-link">Read</span></span>
+            <span class="cs-also__thumb" aria-hidden="true"></span>
+        </a>
+    </div>
+
+</main>
+
+<!-- Next article: the top of the next case study. Clicking it, or scrolling
+     until it reaches the top of the screen, opens that article.
+     Leave data-next-href empty to turn it off. -->
+<section class="cs-next" data-next-href="" aria-label="Next article">
+    <div class="cs-header">
+        <div class="cs-header__title">
+            <h2 class="cs-title">Lorem Ipsum smth</h2>
+            <p class="cs-tags">
+                <span class="cs-link">Tag</span>, <span class="cs-link">Tag</span>, <span class="cs-link">Tag</span>
+            </p>
+        </div>
+        <p class="cs-summary">Lorem Ipsum<br>idor dirim</p>
+    </div>
+    <div class="cs-next__cover"></div>
+</section>
+
+<script src="/js/case-study.js" defer></script>
+</body>
+</html>
