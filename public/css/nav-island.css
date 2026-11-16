@@ -1,0 +1,231 @@
+/* nav-island.css — floating bottom-left nav (Figma: Jitter, "Nav / Island" 812:39114).
+   Closed: Home monogram, breadcrumb (opens the menu), Contact.
+   Menu and Contact panels expand upward inside the same island; one at a time.
+   Behaviour lives in js/nav-island.js. */
+
+.nav-island {
+  --ni-text: #111111;
+  --ni-muted: #6b6b6b;
+  --ni-fill: #efefec;
+  --ni-border: #dadad6;
+  --ni-divider: #e6e6e2;
+  --ni-ease: cubic-bezier(0.32, 1.25, 0.6, 1);   /* gentle spring */
+  --ni-dur: 350ms;
+
+  position: fixed;
+  left: 36px;
+  bottom: 24px;
+  z-index: 100;
+  max-width: calc(100vw - 32px);
+
+  display: flex;
+  flex-direction: column;
+  padding: 2px 4px;              /* closed: 40px tall in total */
+  background: #fff;
+  border: 1px solid var(--ni-border);
+  border-radius: 22px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+
+  font-family: 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ni-text);
+  -webkit-font-smoothing: antialiased;
+
+  transition: width var(--ni-dur) var(--ni-ease);
+}
+
+.nav-island *,
+.nav-island *::before,
+.nav-island *::after { box-sizing: border-box; }
+
+/* :where() keeps this reset at zero specificity so the classes below win */
+:where(.nav-island) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:where(.nav-island) a { color: inherit; text-decoration: none; }
+
+.nav-island :focus-visible {
+  outline: 2px solid var(--ni-text);
+  outline-offset: 1px;
+}
+
+/* ---------- Panels (expand upward) ---------- */
+
+.ni-panels {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--ni-dur) var(--ni-ease);
+}
+
+.nav-island.is-open .ni-panels { grid-template-rows: 1fr; }
+
+.ni-panels__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ni-panel {
+  padding: 10px 4px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--ni-divider);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.ni-panel--list { display: flex; flex-direction: column; gap: 2px; }
+
+.ni-panel[hidden] { display: none; }
+
+.nav-island.is-open .ni-panel { opacity: 1; transition-delay: 80ms; }
+
+.ni-columns {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.ni-group {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ni-label {
+  padding: 0 0 4px 8px;
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--ni-muted);
+  white-space: nowrap;
+}
+
+.ni-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 10px 0 8px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--ni-muted);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ni-item:hover { background: var(--ni-fill); color: var(--ni-text); }
+
+.ni-item[aria-current="page"],
+.ni-item--strong { color: var(--ni-text); }
+
+.ni-item img { display: block; flex: none; }
+
+/* ---------- Bottom row ---------- */
+
+.ni-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ni-home {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 18px;
+  background: var(--ni-fill);
+  font-size: 13px;
+  font-weight: 600;
+  transition: width var(--ni-dur) var(--ni-ease), height var(--ni-dur) var(--ni-ease);
+}
+
+.ni-crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px 0 12px;
+  border-radius: 18px;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, font-size var(--ni-dur) var(--ni-ease);
+}
+
+.ni-crumb:hover { background: var(--ni-fill); }
+.ni-crumb__sep { color: var(--ni-muted); font-size: 13px; }
+
+.ni-crumb__chevron {
+  display: block;
+  transition: transform var(--ni-dur) var(--ni-ease);
+}
+
+.ni-contact {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 74px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid rgba(17, 17, 17, 0.35);
+  border-radius: 18px;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+              height var(--ni-dur) var(--ni-ease);
+}
+
+.ni-contact:hover { background: var(--ni-fill); }
+
+/* ---------- Open states ---------- */
+
+.nav-island.is-open { padding: 4px; }
+.nav-island.is-open .ni-home { width: 36px; height: 36px; }
+.nav-island.is-open .ni-crumb { flex: 1 1 0; min-width: 0; height: 36px; font-size: 13px; }
+.nav-island.is-open .ni-contact { height: 36px; font-size: 13px; }
+
+/* Menu open: crumb gets the fill, chevron points down */
+.nav-island[data-open="menu"] .ni-crumb { background: var(--ni-fill); }
+.nav-island[data-open="menu"] .ni-crumb__chevron { transform: rotate(180deg); }
+
+/* Contact open: Contact becomes a solid "Close" button */
+.nav-island[data-open="contact"] .ni-contact {
+  background: var(--ni-text);
+  border-color: var(--ni-text);
+  color: #fff;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 600px) {
+  .nav-island { left: 16px; bottom: 16px; }
+}
+
+/* ---------- Reduced motion: plain crossfade ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-island,
+  .ni-panels,
+  .ni-home,
+  .ni-crumb,
+  .ni-crumb__chevron,
+  .ni-contact { transition: none; }
+
+  .ni-panel { transition: opacity 150ms linear; }
+  .nav-island.is-open .ni-panel { transition-delay: 0ms; }
+}

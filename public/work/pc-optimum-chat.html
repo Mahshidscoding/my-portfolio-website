@@ -10,9 +10,10 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="/css/pages/case-study.css">
+    <link rel="stylesheet" href="/css/nav-island.css">
 </head>
 
 <body class="cs-page">
@@ -28,6 +29,51 @@
     - the next-article preview at the bottom (data-next-href = the next page's URL)
   Every <video> inside .cs-media gets a play/pause button from js/case-study.js.
 -->
+
+<!-- Floating nav (css/nav-island.css, js/nav-island.js).
+     Links marked "#" are pages that don't exist yet in the new design. -->
+<nav class="nav-island" aria-label="Main" data-open="">
+    <div class="ni-panels">
+        <div class="ni-panels__inner">
+
+            <div class="ni-panel" id="ni-menu" hidden>
+                <div class="ni-columns">
+                    <div class="ni-group">
+                        <span class="ni-label">Portfolio</span>
+                        <a class="ni-item" href="#" aria-current="page">Product <img src="/images/nav/active.svg" width="6" height="6" alt=""></a>
+                        <a class="ni-item" href="#">Brand</a>
+                    </div>
+                    <div class="ni-group">
+                        <span class="ni-label">Page</span>
+                        <a class="ni-item" href="#" aria-current="page">Selected <img src="/images/nav/active.svg" width="6" height="6" alt=""></a>
+                        <a class="ni-item" href="#">Index</a>
+                        <a class="ni-item" href="/">About</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ni-panel ni-panel--list" id="ni-contact" hidden>
+                <span class="ni-label">Get in touch</span>
+                <a class="ni-item ni-item--strong" href="mailto:mahshidmdnn@gmail.com">Email <img src="/images/nav/arrow.svg" width="12" height="12" alt=""></a>
+                <a class="ni-item ni-item--strong" href="https://www.linkedin.com/in/mahshid-mahmoudian/" target="_blank" rel="noopener">LinkedIn <img src="/images/nav/arrow.svg" width="12" height="12" alt=""></a>
+                <a class="ni-item ni-item--strong" href="#" target="_blank" rel="noopener">Instagram <img src="/images/nav/arrow.svg" width="12" height="12" alt=""></a>
+                <a class="ni-item ni-item--strong" href="/images/cv.pdf" target="_blank" rel="noopener">Résumé <img src="/images/nav/arrow.svg" width="12" height="12" alt=""></a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="ni-row">
+        <a class="ni-home" href="/" aria-label="Home">M</a>
+        <button type="button" class="ni-crumb" aria-expanded="false" aria-controls="ni-menu">
+            <span>Product</span><span class="ni-crumb__sep">/</span><span>Selected</span>
+            <img class="ni-crumb__chevron" src="/images/nav/chevron.svg" width="10" height="10" alt="">
+        </button>
+        <button type="button" class="ni-contact" aria-expanded="false" aria-controls="ni-contact">
+            <span class="ni-contact__label">Contact</span>
+        </button>
+    </div>
+</nav>
 
 <main class="cs-article">
 
@@ -135,5 +181,6 @@
 </section>
 
 <script src="/js/case-study.js" defer></script>
+<script src="/js/nav-island.js" defer></script>
 </body>
 </html>
