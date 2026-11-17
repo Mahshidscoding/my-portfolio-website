@@ -197,12 +197,41 @@
 
 .ni-contact:hover { background: var(--ni-fill); }
 
+/* Light/dark toggle — not in the Figma; sized like the Home button.
+   Shows a moon in light mode and a sun in dark mode. */
+.ni-theme {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 18px;
+  color: var(--ni-text);
+  transition: background-color 0.2s ease,
+              width var(--ni-dur) var(--ni-ease), height var(--ni-dur) var(--ni-ease);
+}
+
+.ni-theme:hover { background: var(--ni-fill); }
+
+.ni-theme svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.4s var(--ni-ease);
+}
+
+.ni-theme:active svg { transform: rotate(-20deg) scale(0.9); }
+
+.ni-theme__sun { display: none; }
+
 /* ---------- Open states ---------- */
 
 .nav-island.is-open { padding: 4px; }
 .nav-island.is-open .ni-home { width: 36px; height: 36px; }
 .nav-island.is-open .ni-crumb { flex: 1 1 0; min-width: 0; height: 36px; font-size: 13px; }
 .nav-island.is-open .ni-contact { height: 36px; font-size: 13px; }
+.nav-island.is-open .ni-theme { width: 36px; height: 36px; }
 
 /* Menu open: crumb gets the fill, chevron points down */
 .nav-island[data-open="menu"] .ni-crumb { background: var(--ni-fill); }
@@ -232,7 +261,12 @@
     --ni-on-strong: #111111;
     --ni-icon-filter: invert(1);
   }
+  :root:not([data-theme="light"]) .ni-theme__moon { display: none; }
+  :root:not([data-theme="light"]) .ni-theme__sun { display: block; }
 }
+
+:root[data-theme="dark"] .ni-theme__moon { display: none; }
+:root[data-theme="dark"] .ni-theme__sun { display: block; }
 
 :root[data-theme="dark"] .nav-island {
   --ni-text: #f2f2f2;

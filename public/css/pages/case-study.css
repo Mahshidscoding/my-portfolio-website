@@ -64,7 +64,7 @@ body.cs-page {
   color: var(--cs-text);
   font-family: var(--cs-font);
   -webkit-font-smoothing: antialiased;
-  transition: opacity 0.28s ease;
+  transition: opacity 0.28s ease, background-color 0.3s ease, color 0.3s ease;
 }
 
 body.cs-page.is-leaving { opacity: 0; }

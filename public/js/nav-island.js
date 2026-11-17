@@ -66,6 +66,36 @@
     if (current() && !nav.contains(e.target)) setOpen('');
   });
 
+  /* ---------- Light / dark toggle ----------
+   * No saved choice: follow the system setting (CSS handles it).
+   * Clicking sets data-theme on <html> to the opposite of what's showing
+   * and remembers it. The <head> script re-applies it on the next page. */
+  var themeBtn = nav.querySelector('.ni-theme');
+  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function shownTheme() {
+    var set = document.documentElement.getAttribute('data-theme');
+    if (set === 'light' || set === 'dark') return set;
+    return systemDark.matches ? 'dark' : 'light';
+  }
+
+  function labelThemeButton() {
+    if (!themeBtn) return;
+    themeBtn.setAttribute('aria-label',
+      shownTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var nextTheme = shownTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      try { localStorage.setItem('theme', nextTheme); } catch (e) {}
+      labelThemeButton();
+    });
+    if (systemDark.addEventListener) systemDark.addEventListener('change', labelThemeButton);
+    labelThemeButton();
+  }
+
   // Closed width depends on the font, so measure once it has loaded.
   measureClosed();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureClosed);
