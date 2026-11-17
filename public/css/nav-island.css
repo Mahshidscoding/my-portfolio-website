@@ -9,6 +9,11 @@
   --ni-fill: #efefec;
   --ni-border: #dadad6;
   --ni-divider: #e6e6e2;
+  --ni-bg: #ffffff;
+  --ni-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --ni-outline: rgba(17, 17, 17, 0.35);   /* Contact button border */
+  --ni-on-strong: #ffffff;                 /* text on the solid Close button */
+  --ni-icon-filter: none;                  /* icons are #111 SVGs */
   --ni-ease: cubic-bezier(0.32, 1.25, 0.6, 1);   /* gentle spring */
   --ni-dur: 350ms;
 
@@ -21,10 +26,10 @@
   display: flex;
   flex-direction: column;
   padding: 2px 4px;              /* closed: 40px tall in total */
-  background: #fff;
+  background: var(--ni-bg);
   border: 1px solid var(--ni-border);
   border-radius: 22px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--ni-shadow);
   overflow: hidden;
 
   font-family: 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
@@ -182,7 +187,7 @@
   min-width: 74px;
   height: 32px;
   padding: 0 14px;
-  border: 1px solid rgba(17, 17, 17, 0.35);
+  border: 1px solid var(--ni-outline);
   border-radius: 18px;
   font-size: 12px;
   white-space: nowrap;
@@ -207,7 +212,39 @@
 .nav-island[data-open="contact"] .ni-contact {
   background: var(--ni-text);
   border-color: var(--ni-text);
-  color: #fff;
+  color: var(--ni-on-strong);
+}
+
+.nav-island img { filter: var(--ni-icon-filter); }
+
+/* ---------- Dark mode (system setting, or data-theme on <html>) ---------- */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .nav-island {
+    --ni-text: #f2f2f2;
+    --ni-muted: #9a9a9a;
+    --ni-fill: #2a2a2a;
+    --ni-border: #333333;
+    --ni-divider: #2a2a2a;
+    --ni-bg: #1a1a1a;
+    --ni-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --ni-outline: rgba(242, 242, 242, 0.35);
+    --ni-on-strong: #111111;
+    --ni-icon-filter: invert(1);
+  }
+}
+
+:root[data-theme="dark"] .nav-island {
+  --ni-text: #f2f2f2;
+  --ni-muted: #9a9a9a;
+  --ni-fill: #2a2a2a;
+  --ni-border: #333333;
+  --ni-divider: #2a2a2a;
+  --ni-bg: #1a1a1a;
+  --ni-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --ni-outline: rgba(242, 242, 242, 0.35);
+  --ni-on-strong: #111111;
+  --ni-icon-filter: invert(1);
 }
 
 /* ---------- Small screens ---------- */

@@ -10,6 +10,10 @@
   --cs-media-bg: #d0d0d0;
   --cs-hairline: #c5c5c5;          /* dividers AND every link underline */
   --cs-button: #959595;
+  --cs-button-glyph: #ffffff;
+  --cs-thumb: rgba(0, 0, 0, 0.2);
+
+  color-scheme: light;
 
   --cs-font: 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
 
@@ -20,6 +24,32 @@
   --cs-gutter: 120px;               /* page side margin at 1440 */
   --cs-cover-gutter: 30px;          /* the cover runs almost edge to edge */
   --cs-sticky-top: 40px;
+}
+
+/* Dark mode: follows the visitor's system setting. data-theme="light" /
+   "dark" on <html> overrides it, ready for a manual toggle later. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cs-bg: #0e0e0e;
+    --cs-text: #f2f2f2;
+    --cs-placeholder: #1c1c1c;
+    --cs-media-bg: #262626;
+    --cs-hairline: #4a4a4a;
+    --cs-button: #5c5c5c;
+    --cs-thumb: rgba(255, 255, 255, 0.14);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --cs-bg: #0e0e0e;
+  --cs-text: #f2f2f2;
+  --cs-placeholder: #1c1c1c;
+  --cs-media-bg: #262626;
+  --cs-hairline: #4a4a4a;
+  --cs-button: #5c5c5c;
+  --cs-thumb: rgba(255, 255, 255, 0.14);
+  color-scheme: dark;
 }
 
 *,
@@ -206,7 +236,7 @@ a:hover .cs-link { text-decoration-color: currentColor; }
   border: 0;
   border-radius: 50%;
   background: var(--cs-button);
-  color: #fff;
+  color: var(--cs-button-glyph);
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -265,7 +295,7 @@ a:hover .cs-link { text-decoration-color: currentColor; }
   width: 331px;
   height: 442px;
   border-radius: 18px;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--cs-thumb);
   transition: transform 0.35s ease;
 }
 
