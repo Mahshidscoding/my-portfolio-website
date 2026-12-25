@@ -216,6 +216,9 @@ a:hover .cs-link { text-decoration-color: currentColor; }
   background: var(--cs-media-bg);
 }
 
+/* Wide media (desktop screens), e.g. the Sun Life videos at 2220 x 1620 */
+.cs-media__frame--wide { aspect-ratio: 2220 / 1620; }
+
 .cs-media__frame img,
 .cs-media__frame video {
   width: 100%;
@@ -262,6 +265,7 @@ a:hover .cs-link { text-decoration-color: currentColor; }
   grid-template-columns: minmax(0, var(--cs-col-stats)) minmax(0, var(--cs-col-body));
   column-gap: var(--cs-col-gap);
   justify-content: space-between;
+  row-gap: 16px;
 }
 
 .cs-also {
@@ -287,6 +291,15 @@ a:hover .cs-link { text-decoration-color: currentColor; }
 
 .cs-also__label { top: 38px; font-size: 13px; }
 .cs-also__title { top: 66px; font-size: 21px; }
+.cs-also__desc {
+  position: absolute;
+  left: 30.5px;
+  top: 104px;
+  width: 240px;
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: var(--cs-muted-opacity);
+}
 
 .cs-also__thumb {
   position: absolute;
@@ -295,7 +308,7 @@ a:hover .cs-link { text-decoration-color: currentColor; }
   width: 331px;
   height: 442px;
   border-radius: 18px;
-  background: var(--cs-thumb);
+  background: var(--cs-thumb) center top / cover no-repeat;
   transition: transform 0.35s ease;
 }
 
@@ -367,4 +380,13 @@ a:hover .cs-link { text-decoration-color: currentColor; }
   .cs-play,
   .cs-also__thumb,
   .cs-link { transition: none; }
+}
+
+/* ---------- Section heading inside the body (e.g. "Enrolment") ---------- */
+
+.cs-section {
+  margin-top: 24px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
 }

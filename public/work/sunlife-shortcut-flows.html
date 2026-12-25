@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sun Life: Shortcut flows — Mahshid Mahmoudian</title>
+    <meta name="description" content="Getting people past page one.">
+    <meta name="color-scheme" content="light dark">
+    <script>
+    // Apply a saved light/dark choice before the page paints (no flash).
+    // No saved choice = follow the system setting. See js/nav-island.js.
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    </script>
+
+    <link rel="icon" href="/images/favicon.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/pages/case-study.css">
+    <link rel="stylesheet" href="/css/nav-island.css">
+</head>
+
+<body class="cs-page">
+
+<!--
+  Case study template (Figma: Jitter › Section 1 › "Case studies", node 812:39190).
+  To make another case study, copy this file and change:
+    - the header (title, tags, summary)
+    - the cover image
+    - the stats in .cs-stats
+    - the body (.cs-body): paragraphs and .cs-media figures
+    - the optional "Also read" card
+    - the next-article preview at the bottom (data-next-href = the next page's URL)
+  Every <video> inside .cs-media gets a play/pause button from js/case-study.js.
+-->
+
+<!-- Floating nav (css/nav-island.css, js/nav-island.js).
+     Links marked "#" are pages that don't exist yet in the new design. -->
+<nav class="nav-island" aria-label="Main" data-open="">
+    <div class="ni-panels">
+        <div class="ni-panels__inner">
+
+            <div class="ni-panel" id="ni-menu" hidden>
+                <div class="ni-columns">
+                    <div class="ni-group">
+                        <span class="ni-label">Portfolio</span>
+                        <a class="ni-item" href="#" aria-current="page">Product <img src="/images/nav/active.svg" width="6" height="6" alt=""></a>
+                        <a class="ni-item" href="#">Brand</a>
+                    </div>
+                    <div class="ni-group">
+                        <span class="ni-label">Page</span>
+                        <a class="ni-item" href="#" aria-current="page">Selected <img src="/images/nav/active.svg" width="6" height="6" alt=""></a>
+                        <a class="ni-item" href="#">Index</a>
+                        <a class="ni-item" href="/">About</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ni-panel ni-panel--list" id="ni-contact" hidden>
+                <span class="ni-label">Get in touch</span>
+                <a class="ni-item ni-item--strong" href="mailto:mahshidmdnn@gmail.com">Email <img src="/images/nav/arrow.svg" width="12" height="12" alt=""></a>
+                <a class="ni-item ni-item--strong" href="https://www.linkedin.com/in/mahshid-mahmoudian/" target="_blank" rel="noopener">LinkedIn <img src="/images/nav/arrow.svg" width="12" height="12" alt=""></a>
+                <a class="ni-item ni-item--strong" href="#" target="_blank" rel="noopener">Instagram <img src="/images/nav/arrow.svg" width="12" height="12" alt=""></a>
+                <a class="ni-item ni-item--strong" href="/images/cv.pdf" target="_blank" rel="noopener">Résumé <img src="/images/nav/arrow.svg" width="12" height="12" alt=""></a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="ni-row">
+        <a class="ni-home" href="/" aria-label="Home">M</a>
+        <button type="button" class="ni-crumb" aria-expanded="false" aria-controls="ni-menu">
+            <span>Product</span><span class="ni-crumb__sep">/</span><span>Selected</span>
+            <img class="ni-crumb__chevron" src="/images/nav/chevron.svg" width="10" height="10" alt="">
+        </button>
+        <button type="button" class="ni-theme" aria-label="Switch to dark mode">
+            <svg class="ni-theme__moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            <svg class="ni-theme__sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="ni-contact" aria-expanded="false" aria-controls="ni-contact">
+            <span class="ni-contact__label">Contact</span>
+        </button>
+    </div>
+</nav>
+
+<main class="cs-article">
+
+    <!-- Notes in [square brackets] are still to confirm or fill in. -->
+
+    <header class="cs-header">
+        <div class="cs-header__title">
+            <h1 class="cs-title">Sun Life: Shortcut flows</h1>
+            <p class="cs-tags">
+                <a class="cs-link" href="#">Product Design</a>, <a class="cs-link" href="#">Web</a>, <a class="cs-link" href="#">Financial Services</a>
+            </p>
+        </div>
+        <p class="cs-summary">Getting people past page one</p>
+    </header>
+
+    <figure class="cs-cover">
+        <img src="/images/sunlife/shortcut-cover.jpg" alt="Enrolment setup: Guided setup next to Custom setup" width="2220" height="1240">
+    </figure>
+
+    <div class="cs-content">
+
+        <aside class="cs-stats" aria-label="Project details">
+            <dl class="cs-stats__grid">
+                <div class="cs-stat">
+                    <dt>Client</dt>
+                    <dd>Sun Life</dd>
+                </div>
+                <div class="cs-stat">
+                    <dt>Agency</dt>
+                    <dd>Konrad Group</dd>
+                </div>
+                <div class="cs-stat">
+                    <dt>Role</dt>
+                    <dd>Design lead [confirm title]</dd>
+                </div>
+                <div class="cs-stat">
+                    <dt>Team</dt>
+                    <dd>Me and one junior designer, [plus who else: PM, devs, Sun Life team]</dd>
+                </div>
+                <div class="cs-stat">
+                    <dt>Scope</dt>
+                    <dd>Shortcut flows for transferring money in and enrolling</dd>
+                </div>
+                <div class="cs-stat">
+                    <dt>When</dt>
+                    <dd>[Month] 2025–2026 [confirm]</dd>
+                </div>
+            </dl>
+        </aside>
+
+        <div class="cs-body">
+            <div class="cs-text">
+                <p>Sun Life came to us to modernize their Wealth experience. Part of that was shortcut flows for two tasks people put off: moving money in from another bank, and enrolling in a workplace plan. I designed both.</p>
+            </div>
+
+            <!-- [Image to add: the Transfer section of the FigJam board.
+                 Old 6 steps with the 90% drop, the problems, what we did,
+                 the new 4 steps.] -->
+            <figure class="cs-media">
+                <div class="cs-media__frame cs-media__frame--wide"></div>
+                <figcaption>From six steps to four. (Rebuilt from our notes for this post.)</figcaption>
+            </figure>
+
+            <p>Only 10% of people finished the old transfer. The first page opened with a sales pitch, the warnings read like threats, and the form asked the same things twice. We mapped every step and asked what each one was actually for.</p>
+
+            <h2 class="cs-section">Transfer from another bank</h2>
+
+            <figure class="cs-media">
+                <div class="cs-media__frame cs-media__frame--wide">
+                    <video src="/images/sunlife/transfer.mp4" poster="/images/sunlife/transfer-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The full transfer flow"></video>
+                </div>
+                <figcaption>Transfer, in four steps.</figcaption>
+            </figure>
+
+            <p>I put what you’re moving and where it’s going on one screen, and turned the bank into a search. The scary tax warning became a “Tax-smart move” note, you can only pick products your plan allows, and the review screen tells you how not to get rejected before you sign.</p>
+
+            <h2 class="cs-section">Enrolment</h2>
+
+            <figure class="cs-media">
+                <div class="cs-media__frame cs-media__frame--wide">
+                    <video src="/images/sunlife/enrolment.mp4" poster="/images/sunlife/enrolment-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The full enrolment flow"></video>
+                </div>
+                <figcaption>Enrolment, guided or custom.</figcaption>
+            </figure>
+
+            <div class="cs-text">
+                <p>Enrolment used to be one long form. Now you pick Guided or Custom, and Guided fills in sensible defaults: a recommended product, three contribution presets with a growth chart, and a default fund and beneficiary you can change later. It ends by pointing you to the transfer flow.</p>
+                <p>Guided setup is built to take about 3 minutes, down from about 15. [If Sun Life shares post-launch numbers, like the completion rate against the old 10%, add them here.]</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="cs-after">
+        <a class="cs-also" href="/work/sunlife-dashboard">
+            <span class="cs-also__label">Sun Life</span>
+            <span class="cs-also__title"><span class="cs-link">Dashboard</span></span>
+            <span class="cs-also__desc">From a wall of numbers to a dashboard that makes sense at a glance.</span>
+            <span class="cs-also__thumb" aria-hidden="true" style="background-image: url('/images/sunlife/cover-poster.jpg')"></span>
+        </a>
+        <a class="cs-also" href="/work/pc-optimum-chat">
+            <span class="cs-also__label">Loblaws</span>
+            <span class="cs-also__title"><span class="cs-link">Contextual Chat</span></span>
+            <span class="cs-also__desc">[Confirm: is this the PC Optimum Chat post?]</span>
+            <span class="cs-also__thumb" aria-hidden="true" style="background-image: url('/images/pc-optimum-chat/cover.jpg')"></span>
+        </a>
+        <a class="cs-also" href="#">
+            <span class="cs-also__label">Brand</span>
+            <span class="cs-also__title"><span class="cs-link">[A brand post]</span></span>
+            <span class="cs-also__desc">[For the cross-mode link]</span>
+            <span class="cs-also__thumb" aria-hidden="true"></span>
+        </a>
+    </div>
+
+</main>
+
+<!-- Next article: the top of the next case study. Clicking it, or scrolling
+     until it reaches the top of the screen, opens that article.
+     Leave data-next-href empty to turn it off. -->
+<section class="cs-next" data-next-href="/work/pc-optimum-chat" aria-label="Next article">
+    <div class="cs-header">
+        <div class="cs-header__title">
+            <h2 class="cs-title">PC Optimum Chat</h2>
+            <p class="cs-tags">
+                <span class="cs-link">Product Design</span>, <span class="cs-link">AI</span>, <span class="cs-link">Mobile</span>
+            </p>
+        </div>
+        <p class="cs-summary">Designing a chat that gets you from a spill on the counter to checkout.</p>
+    </div>
+    <div class="cs-next__cover" style="background-image: url('/images/pc-optimum-chat/cover.jpg')"></div>
+</section>
+
+<script src="/js/case-study.js" defer></script>
+<script src="/js/nav-island.js" defer></script>
+</body>
+</html>
